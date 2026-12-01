@@ -23,9 +23,10 @@
   - EnterWorktree は既定で `origin/<default branch>` から切るため、派生元を選ぶにはプロジェクトの `.claude/settings.local.json`（gitignore 対象）に `"worktree": { "baseRef": "head" }` を入れ、メイン checkout を派生元ブランチに切り替えて `git pull --ff-only` してから `EnterWorktree({ name })` を呼ぶ
   - 作成後のセットアップは worktree 内で次を行う
     1. ブランチ名は `worktree-<name>` になるので `git branch -m worktree-<name> <name>` で規約名（`<issue番号>-<prefix>-<short-name>`）に改名する
-    2. `pnpm install --frozen-lockfile`
-    3. gitignore 対象ファイルをメイン checkout からコピーする: `.env`、`docs/ai-output/plan/<issue番号>-*.md`（計画書。`mkdir -p docs/ai-output/plan docs/ai-output/review` してから）
-    4. `pnpm prisma:generate`（`prisma/client/` は gitignore 対象で worktree には無い）
+    2. プロジェクトのパッケージマネージャーで lockfile どおりに依存を入れる（pnpm なら `pnpm install --frozen-lockfile`）
+    3. メイン checkout にあって worktree に無い gitignore 対象ファイルのうち、作業に要るものをコピーする（例: `.env`、計画書 `docs/ai-output/plan/<issue番号>-*.md`。コピー先のディレクトリは先に `mkdir -p` する）
+       - 何が要るかはメイン checkout を見て決める。プロジェクトの CLAUDE.md・メモリにコピー方法の指示があればそれに従う
+    4. 生成物が gitignore 対象のコード生成（Prisma Client など）があれば実行する。該当するスクリプトがあるかを `package.json` で確かめてから実行し、無ければ飛ばす
   - worktree 内の Bash は隔離チェックが厳しく、`git -C` や `cd` でメイン側を触る操作に加え、コマンド文字列に「git」を含むだけの heredoc / printf も拒否される。ファイル編集は Edit / Write ツールを使い、メイン側の設定ファイルを読むだけなら絶対パスで参照してよい
   - 終了は ExitWorktree。`EnterWorktree({ path })` で入った既存 worktree は `remove` できないため、その場合は `keep` で抜けてからメイン checkout で `git worktree remove` する
 

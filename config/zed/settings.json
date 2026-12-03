@@ -92,4 +92,14 @@
     "dock": "left",
     "show_diagnostics": "all",
   },
+  "lsp": {
+    "yaml-language-server": {
+      "settings": {
+        "yaml": {
+          // GitLab CI の !reference タグを Unresolved tag にしない
+          "customTags": ["!reference sequence"],
+        },
+      },
+    },
+  },
 }

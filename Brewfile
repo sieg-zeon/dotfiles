@@ -16,6 +16,7 @@ brew "zsh-syntax-highlighting"
 brew "awscli"
 brew "aws-sam-cli"
 brew "git-secrets"
+brew "betterleaks"
 brew "jq"
 brew "yq"
 # brew "mysql" # 9.x がインストールされてしまう

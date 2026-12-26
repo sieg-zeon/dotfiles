@@ -30,7 +30,8 @@ dotfiles/
 │   │   ├── symlinks.sh       # シンボリックリンク作成
 │   │   ├── dev-tools.sh      # 開発ツール
 │   │   ├── ai-tools.sh       # AIツール＆設定更新
-│   │   └── raycast.sh        # 自作 Raycast 拡張の取り込み
+│   │   ├── raycast.sh        # 自作 Raycast 拡張の取り込み
+│   │   └── personal.sh       # 個人の Mac だけの設定（手動で実行）
 │   └── utils/                # ユーティリティ
 │       └── pair_or_unpair_device.sh
 ├── mise/                      # mise設定
@@ -76,6 +77,9 @@ bash ~/dotfiles/scripts/install/ai-tools.sh
 
 # 自作 Raycast 拡張の取り込み
 bash ~/dotfiles/scripts/install/raycast.sh
+
+# 個人の Mac だけの設定（setup.sh には含まれない。勤務先の PC では実行しない）
+bash ~/dotfiles/scripts/install/personal.sh
 ```
 
 ## ✨ 機能

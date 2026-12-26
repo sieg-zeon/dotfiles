@@ -55,6 +55,17 @@ else
     echo "⚠️  Claude Code not installed, skipping MCP setup"
 fi
 
+# Agent Skills（~/.claude/skills に入る。gh 2.90.0 以上が必要）
+echo "Setting up agent skills..."
+if gh skill --help &> /dev/null; then
+    # AWS CDK の単体テストの書き分けガイド。更新するときは --pin のタグを変える
+    gh skill install go-to-k/cdk-skills aws-cdk-unit-testing --pin v0.2.0 --agent claude-code --scope user --force > /dev/null 2>&1 \
+        && echo "  ✅ aws-cdk-unit-testing installed" \
+        || echo "  ⚠️  aws-cdk-unit-testing installation failed"
+else
+    echo "  ⚠️  gh skill not available, skipping agent skills setup"
+fi
+
 # ccmanager configuration
 setup_ccmanager "$DOTFILES_DIR/.ccmanager"
 

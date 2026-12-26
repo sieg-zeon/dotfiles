@@ -47,6 +47,17 @@ if command -v claude &> /dev/null; then
     else
         echo "  ⚠️  GITHUB_PERSONAL_ACCESS_TOKEN not set, skipping GitHub MCP setup"
     fi
+    # GA4 / Search Console MCP（サービスアカウントの鍵がある PC だけに登録する）
+    # 鍵は dotfiles に入れない。gcloud の ADC は他の用途と共有しているため使わない
+    GOOGLE_MCP_CREDENTIALS="$HOME/.config/google-mcp/service-account.json"
+    if [ -f "$GOOGLE_MCP_CREDENTIALS" ]; then
+        claude mcp add analytics -s user -e GOOGLE_APPLICATION_CREDENTIALS="$GOOGLE_MCP_CREDENTIALS" -- uvx analytics-mcp@1.1.1 2>/dev/null || true
+        # Search Console は公式の MCP がないため、コミュニティ製（AminForou/mcp-gsc）を使う
+        claude mcp add search-console -s user -e GSC_CREDENTIALS_PATH="$GOOGLE_MCP_CREDENTIALS" -e GSC_SKIP_OAUTH=true -- uvx mcp-search-console@0.6.0 2>/dev/null || true
+        echo "  ✅ Google Analytics / Search Console MCP registered"
+    else
+        echo "  ⚠️  $GOOGLE_MCP_CREDENTIALS not found, skipping Google Analytics / Search Console MCP setup"
+    fi
     # Notion MCP (OAuth認証が必要、Claude Code内で /mcp から認証)
     claude mcp add Notion -s user -t http https://mcp.notion.com/mcp 2>/dev/null || true
     echo "✅ MCP servers registered (playwright, context7, youtube, github, Notion)"

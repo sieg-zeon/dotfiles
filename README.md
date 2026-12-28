@@ -32,6 +32,7 @@ dotfiles/
 │   │   ├── ai-tools.sh       # AIツール＆設定更新
 │   │   ├── raycast.sh        # 自作 Raycast 拡張の取り込み
 │   │   └── personal.sh       # 個人の Mac だけの設定（手動で実行）
+│   ├── mac-health/           # Mac 健康診断（launchd で定期実行）
 │   └── utils/                # ユーティリティ
 │       └── pair_or_unpair_device.sh
 ├── mise/                      # mise設定
@@ -80,6 +81,9 @@ bash ~/dotfiles/scripts/install/raycast.sh
 
 # 個人の Mac だけの設定（setup.sh には含まれない。勤務先の PC では実行しない）
 bash ~/dotfiles/scripts/install/personal.sh
+
+# Mac 健康診断の定期実行を登録
+bash ~/dotfiles/scripts/mac-health/install.sh
 ```
 
 ## ✨ 機能
@@ -108,6 +112,22 @@ git commit -m "update: dotfiles"
 git push origin main
 =========================
 ```
+
+### Mac 健康診断
+
+launchd で Mac の状態を定期的に調べます。`setup.sh` が `scripts/mac-health/install.sh` を呼んで登録します。
+
+| 頻度 | スクリプト | 内容 |
+| --- | --- | --- |
+| 毎日 12:00 | `disk-check.sh` | 空き容量が 20GB を下回ったときだけ通知する（Claude は使わない） |
+| 毎週月曜 10:00 | `weekly-report.sh` | `collect.sh` の計測結果を Claude に渡し、診断レポートを保存する |
+
+- レポート: `~/.local/state/mac-health/reports/<日付>.md`
+- ログ: `~/.local/state/mac-health/logs/`
+- 閾値の変更: `disk-check.sh` の `MIN_FREE_GB` の既定値を書き換える
+- 週次レポートは `claude` にログイン済みであることが前提
+- 計測は読み取り専用コマンドだけで行い、Claude にはツールを渡さない。削除はレポートを読んでから手動で行う
+- 解除: `bash ~/dotfiles/scripts/mac-health/install.sh uninstall`
 
 ### インストールツール
 

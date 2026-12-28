@@ -27,5 +27,9 @@ source "$SCRIPT_DIR/raycast.sh"
 # 6. Secrets (機密情報)
 source "$SCRIPT_DIR/secrets.sh"
 
+# 7. Mac 健康診断の定期実行（launchd に登録）
+# 変数名が衝突するので source せず、別プロセスで実行する
+bash "$DOTFILES_DIR/scripts/mac-health/install.sh"
+
 echo "=== All setup completed successfully! ==="
 echo "Please restart your terminal or run: source ~/.zshrc"

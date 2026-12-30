@@ -32,4 +32,26 @@ fi
 ensure_directory "$HOME/.claude/rules"
 create_symlink "$RULE_FILE" "$HOME/.claude/rules/aws-manage.md" "Claude Code rule: aws-manage"
 
+# AWS MCP Server（個人の AWS アカウントを Claude Code から操作する）
+# プロファイル名は個人の情報なので、ここには書かず aws-manage の設定ファイルから読む
+# - AWS_MCP_PROFILE: AWS CLI のプロファイル名
+# - AWS_MCP_REGION: エンドポイントと操作対象のリージョン
+AWS_MCP_ENV_FILE="$AWS_MANAGE_DIR/claude/aws-mcp.env"
+if [ ! -f "$AWS_MCP_ENV_FILE" ]; then
+    echo "  ❌ $AWS_MCP_ENV_FILE がありません。aws-manage を最新にしてから、もう一度実行してください"
+    exit 1
+fi
+# shellcheck source=/dev/null
+source "$AWS_MCP_ENV_FILE"
+if command -v claude &> /dev/null; then
+    # mcp-proxy-for-aws-cli は依存関係を検証済みのバージョンに固定した CLI 用の配布物
+    claude mcp add aws-mcp -s user -- uvx mcp-proxy-for-aws-cli@latest \
+        "https://aws-mcp.${AWS_MCP_REGION}.api.aws/mcp" \
+        --profile "$AWS_MCP_PROFILE" \
+        --metadata "AWS_REGION=${AWS_MCP_REGION}" 2>/dev/null || true
+    echo "  ✅ AWS MCP registered"
+else
+    echo "  ⚠️  claude command not found, skipping AWS MCP setup"
+fi
+
 echo "✓ Personal setup completed"

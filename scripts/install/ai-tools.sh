@@ -77,6 +77,20 @@ else
     echo "  ⚠️  gh skill not available, skipping agent skills setup"
 fi
 
+# 自作の Agent Skills（~/.agents/skills 経由で Claude Code と Codex にリンクする）
+# adr: 決定を ADR に残すことを提案する
+link_agent_skill "adr" "$DOTFILES_DIR/common/skills/adr"
+
+# tech-article: 知見を技術記事にすることを提案する。スキルの実体は記事リポジトリ（非公開）にある
+TECH_ARTICLES_DIR="$HOME/projects/tech-articles"
+if [ ! -d "$TECH_ARTICLES_DIR" ]; then
+    echo "Cloning tech-articles..."
+    ensure_directory "$HOME/projects"
+    gh repo clone sieg-zeon/tech-articles "$TECH_ARTICLES_DIR" > /dev/null 2>&1 \
+        || echo "  ⚠️  tech-articles の clone に失敗しました（権限のある gh アカウントでログインすると入ります）"
+fi
+link_agent_skill "tech-article" "$TECH_ARTICLES_DIR/skills/tech-article"
+
 # ccmanager configuration
 setup_ccmanager "$DOTFILES_DIR/.ccmanager"
 

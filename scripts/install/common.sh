@@ -41,6 +41,30 @@ ensure_directory() {
     fi
 }
 
+# 自作の Agent Skill を各エージェントにリンクする
+# 実体 → ~/.agents/skills/<name> → ~/.claude/skills/<name>, ~/.codex/skills/<name>
+link_agent_skill() {
+    local name="$1"
+    local source_dir="$2"
+
+    if [ ! -f "$source_dir/SKILL.md" ]; then
+        echo "  ⚠️  $source_dir/SKILL.md not found, skipping skill: $name"
+        return 0
+    fi
+
+    ensure_directory "$HOME/.agents/skills"
+    create_symlink "$source_dir" "$HOME/.agents/skills/$name" "skill: $name (~/.agents)"
+
+    # Codex は ~/.codex がある PC だけにリンクする
+    local agent
+    for agent in claude codex; do
+        if [ "$agent" = "claude" ] || [ -d "$HOME/.$agent" ]; then
+            ensure_directory "$HOME/.$agent/skills"
+            create_symlink "../../.agents/skills/$name" "$HOME/.$agent/skills/$name" "skill: $name (~/.$agent)"
+        fi
+    done
+}
+
 # Install or update npm package globally
 install_npm_package() {
     local package="$1"

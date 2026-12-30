@@ -155,6 +155,8 @@
 - Document API changes in appropriate files
 - Maintain inline comments for complex logic
 - Keep documentation concise and practical
+- 複数の案を比べて決定が固まったら、`adr` スキルに従って ADR の追加を提案する
+- 記事にできる知見が得られたら、`tech-article` スキルに従って記事の下書きを提案する
 
 ## DDD Principles
 

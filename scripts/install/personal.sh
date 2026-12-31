@@ -32,6 +32,9 @@ fi
 ensure_directory "$HOME/.claude/rules"
 create_symlink "$RULE_FILE" "$HOME/.claude/rules/aws-manage.md" "Claude Code rule: aws-manage"
 
+# 個人の有料 API キーを使う Agent Skills（汎用の内容だけを dotfiles に置く）
+link_agent_skill "gemini-image-batch" "$DOTFILES_DIR/common/skills/gemini-image-batch"
+
 # AWS MCP Server（個人の AWS アカウントを Claude Code から操作する）
 # プロファイル名は個人の情報なので、ここには書かず aws-manage の設定ファイルから読む
 # - AWS_MCP_PROFILE: AWS CLI のプロファイル名
